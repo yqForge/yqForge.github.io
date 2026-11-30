@@ -1,0 +1,112 @@
+---
+import {
+  achievementMetrics,
+  achievements,
+  engineeringHighlights,
+} from "../data/achievements";
+
+const categoryAccent: Record<string, { bar: string; chip: string }> = {
+  "内核与系统稳定性": {
+    bar: "from-rose-500 via-orange-400 to-amber-400",
+    chip: "bg-rose-50 text-rose-600 ring-rose-200/70 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-500/30",
+  },
+  "合规与版本交付": {
+    bar: "from-emerald-400 via-teal-500 to-cyan-400",
+    chip: "bg-emerald-50 text-emerald-600 ring-emerald-200/70 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30",
+  },
+  "平台接口与架构": {
+    bar: "from-indigo-500 via-violet-500 to-fuchsia-400",
+    chip: "bg-indigo-50 text-indigo-600 ring-indigo-200/70 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30",
+  },
+  "AI 与金融场景": {
+    bar: "from-sky-400 via-blue-500 to-indigo-500",
+    chip: "bg-sky-50 text-sky-600 ring-sky-200/70 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-500/30",
+  },
+  "多分支治理与外设排障": {
+    bar: "from-violet-400 via-purple-500 to-indigo-500",
+    chip: "bg-violet-50 text-violet-600 ring-violet-200/70 dark:bg-violet-500/10 dark:text-violet-300 dark:ring-violet-500/30",
+  },
+};
+
+const fallbackAccent = categoryAccent["平台接口与架构"];
+---
+
+<section id="achievements" class="reveal py-12 sm:py-16">
+  <p class="text-sm font-medium tracking-wide text-indigo-600 dark:text-indigo-400">工作成果</p>
+  <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Work Achievements</h2>
+  <p class="mt-3 max-w-2xl text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+    2026.07 入职 Sunmi（商米）台式系统组以来的核心工程产出，已做合规脱敏处理，聚焦 Android Framework、Linux 内核问题定位与商用 ROM 交付。
+  </p>
+
+  <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    {achievementMetrics.map((metric) => (
+      <div class="rounded-2xl border border-zinc-200 bg-white px-4 py-4 dark:border-zinc-800 dark:bg-zinc-950">
+        <p class="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-50">
+          {metric.value}
+        </p>
+        <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{metric.label}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-8 grid gap-5 lg:grid-cols-2">
+    {achievements.map((item) => {
+      const accent = categoryAccent[item.category] ?? fallbackAccent;
+      return (
+        <article
+          class:list={[
+            "relative flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 pt-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-950",
+            item.featured && "lg:col-span-2",
+          ]}
+        >
+          <div class:list={["absolute inset-x-0 top-0 h-1 bg-gradient-to-r", accent.bar]}></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class:list={["rounded-full px-2.5 py-1 text-xs font-medium ring-1", accent.chip]}>
+              {item.category}
+            </span>
+            <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">{item.period}</span>
+          </div>
+
+          <h3 class="mt-3 text-lg font-medium leading-snug text-zinc-900 dark:text-zinc-50">
+            {item.title}
+          </h3>
+          <p class="mt-2.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{item.summary}</p>
+
+          <ul class="mt-4 space-y-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+            {item.points.map((point) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-2 size-1.5 shrink-0 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500"></span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+
+          <p class="mt-4 rounded-xl bg-zinc-50 px-3.5 py-2.5 text-xs leading-5 text-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-300">
+            <span class="font-medium text-indigo-600 dark:text-indigo-400">结果与价值：</span>
+            {item.impact}
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-1.5 pt-1">
+            {item.tags.map((tag) => (
+              <span class="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div class="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950">
+    <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">工程协作与团队沉淀</h3>
+    <ul class="mt-3 space-y-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+      {engineeringHighlights.map((line) => (
+        <li class="flex items-start gap-2">
+          <span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-500"></span>
+          <span>{line}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -75,7 +75,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
               }
             });
           },
-          { threshold: 0.1 }
+          { threshold: 0.01 }
         );
         document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
       })();

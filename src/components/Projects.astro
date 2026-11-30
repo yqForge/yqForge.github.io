@@ -7,6 +7,16 @@ const accents: Record<string, { bar: string; chip: string; glow: string }> = {
     chip: "bg-indigo-50 text-indigo-600 ring-indigo-200/70 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30",
     glow: "hover:shadow-indigo-500/10",
   },
+  "anqing-talent-platform": {
+    bar: "from-sky-400 via-blue-500 to-indigo-500",
+    chip: "bg-sky-50 text-sky-600 ring-sky-200/70 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-500/30",
+    glow: "hover:shadow-sky-500/10",
+  },
+  "taohuahu-smart-guide": {
+    bar: "from-teal-400 via-emerald-500 to-green-400",
+    chip: "bg-teal-50 text-teal-600 ring-teal-200/70 dark:bg-teal-500/10 dark:text-teal-300 dark:ring-teal-500/30",
+    glow: "hover:shadow-teal-500/10",
+  },
   "cultural-miniapp": {
     bar: "from-emerald-400 via-teal-400 to-cyan-400",
     chip: "bg-emerald-50 text-emerald-600 ring-emerald-200/70 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30",
@@ -26,7 +36,7 @@ const fallback = accents["enterprise-ops"];
   <p class="text-sm font-medium tracking-wide text-indigo-600 dark:text-indigo-400">项目</p>
   <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Selected Projects</h2>
   <p class="mt-3 max-w-2xl text-sm leading-6 text-zinc-500 dark:text-zinc-400">
-    只展示有代表性的作品。商业项目已脱敏，源码默认不开源。
+    只展示有代表性的工程作品。商业项目已脱敏，源码默认不开源。
   </p>
   <div class="mt-10 grid gap-5 lg:grid-cols-2">
     {projects.map((project) => (
@@ -44,27 +54,38 @@ const fallback = accents["enterprise-ops"];
           ]}
         ></div>
         <div class:list={["flex flex-col gap-5", project.featured && "lg:flex-row lg:items-start"]}>
-          <div
-            class:list={[
-              "flex min-h-36 items-center justify-center rounded-xl border border-dashed border-zinc-200 bg-zinc-50 text-sm text-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-500",
-              project.featured ? "lg:w-72 lg:shrink-0" : "",
-            ]}
-          >
-            {project.image ? (
+          {project.image && (
+            <div
+              class:list={[
+                "flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl border border-zinc-200/80 bg-zinc-50 text-sm text-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-500",
+                project.featured ? "lg:w-72 lg:shrink-0" : "",
+              ]}
+            >
               <img src={project.image} alt={`${project.title} 截图`} class="h-full w-full rounded-xl object-cover" />
-            ) : (
-              <span>截图待补充</span>
-            )}
-          </div>
+            </div>
+          )}
           <div class="min-w-0 flex-1">
-            <p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class:list={["rounded-full px-2.5 py-1 text-xs font-medium ring-1", accents[project.slug]?.chip ?? fallback.chip]}>
                 {project.category}
               </span>
-            </p>
-            <h3 class="mt-1 text-xl font-medium text-zinc-900 dark:text-zinc-50">{project.title}</h3>
-            <p class="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{project.description}</p>
+              {project.period && (
+                <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">{project.period}</span>
+              )}
+            </div>
+            <h3 class="mt-2.5 text-xl font-medium text-zinc-900 dark:text-zinc-50">{project.title}</h3>
+            <p class="mt-2.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{project.description}</p>
             <p class="mt-3 text-sm text-zinc-500 dark:text-zinc-400">职责：{project.role}</p>
+            {project.highlights && project.highlights.length > 0 && (
+              <ul class="mt-3 space-y-1.5 text-xs leading-5 text-zinc-600 dark:text-zinc-400">
+                {project.highlights.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-indigo-500/80"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <div class="mt-4 flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
                 <span class="rounded-full bg-zinc-100 px-2.5 py-1 text-xs text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
@@ -72,7 +93,17 @@ const fallback = accents["enterprise-ops"];
                 </span>
               ))}
             </div>
-            <div class="mt-5">
+            <div class="mt-5 flex flex-wrap items-center gap-4">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                >
+                  访问在线平台 →
+                </a>
+              )}
               {project.github ? (
                 <a
                   href={project.github}
@@ -80,7 +111,7 @@ const fallback = accents["enterprise-ops"];
                   rel="noreferrer"
                   class="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
                 >
-                  GitHub
+                  GitHub →
                 </a>
               ) : (
                 <span class="text-sm text-zinc-400 dark:text-zinc-600">{project.sourceNote ?? "源码不开源"}</span>
